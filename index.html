@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hridoy Sen Munna | Biomaterials &amp; Polymer Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #f8fafc; --border: #e2e8f0;
+      --text: #0f172a; --muted: #475569; --accent: #0f4c5c;
+      --accent-dark: #0a3642; --tag-bg: #eef5f7; --nav-bg: rgba(255,255,255,0.94);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120; --surface: #131c31; --border: #243047;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8;
+      --accent-dark: #0ea5e9; --tag-bg: #172a45; --nav-bg: rgba(11,17,32,0.94);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text); background: var(--bg); line-height: 1.65;
+      font-size: 15.5px; transition: background 0.2s, color 0.2s;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1000px; margin: 0 auto; padding: 13px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .brand { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.2rem; font-weight: 700; color: var(--text); }
+    .nav-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    nav { display: flex; gap: 16px; font-size: 0.9rem; font-weight: 500; flex-wrap: wrap; }
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--accent); text-decoration: none; }
+    .theme-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 10px; font-size: 0.83rem; font-weight: 600; cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    /* Layout */
+    main { max-width: 1000px; margin: 0 auto; padding: 46px 24px 72px; }
+    section { margin-bottom: 56px; scroll-margin-top: 80px; }
+    h1, h2, h3 { font-family: 'Source Serif 4', Georgia, serif; color: var(--text); line-height: 1.25; }
+    h2 { font-size: 1.5rem; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1fr 215px; gap: 38px; align-items: center; margin-bottom: 34px; }
+    .hero h1 { font-size: 2.25rem; margin-bottom: 6px; }
+    .role { font-size: 1rem; color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+    .bio { color: var(--muted); margin-bottom: 20px; }
+    .photo {
+      width: 215px; height: 215px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--border); background: var(--surface); display: block;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      padding: 8px 15px; border-radius: 6px; font-size: 0.88rem; font-weight: 600;
+      border: 1px solid var(--border); color: var(--text); background: var(--bg);
+    }
+    .btn:hover { background: var(--surface); border-color: var(--accent); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    /* Highlights Strip */
+    .highlights {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 38px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 15px 18px;
+    }
+    .hl-item strong { display: block; font-size: 0.96rem; color: var(--text); }
+    .hl-item span { font-size: 0.81rem; color: var(--muted); }
+
+    /* News Strip */
+    .news-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px 22px; max-height: 225px; overflow-y: auto;
+    }
+    .news-item { display: grid; grid-template-columns: 105px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.91rem; }
+    .news-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .news-date { font-weight: 700; color: var(--accent); font-size: 0.84rem; }
+    .news-text { color: var(--muted); }
+    .news-text strong { color: var(--text); }
+
+    /* Research Cards */
+    .project-grid { display: flex; flex-direction: column; gap: 24px; }
+    .card {
+      display: grid; grid-template-columns: 320px 1fr; gap: 24px; padding: 20px;
+      border: 1px solid var(--border); border-radius: 10px; background: var(--bg);
+    }
+    .card-img {
+      position: relative; width: 100%; border-radius: 8px; border: 1px solid var(--border);
+      background: #ffffff; overflow: hidden; cursor: zoom-in;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-img img { width: 100%; height: auto; display: block; object-fit: contain; transition: transform 0.2s; }
+    .card-img:hover img { transform: scale(1.02); }
+    .zoom-hint {
+      position: absolute; bottom: 6px; right: 6px; background: rgba(15, 23, 42, 0.78);
+      color: #fff; font-size: 0.72rem; padding: 2px 7px; border-radius: 4px; pointer-events: none;
+    }
+    .card-label { font-size: 0.77rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 4px; }
+    .card h3 { font-size: 1.18rem; margin-bottom: 9px; }
+    .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 0.77rem; font-weight: 500; background: var(--tag-bg); color: var(--accent); padding: 3px 10px; border-radius: 99px; }
+
+    /* Cards & Grids */
+    .edu-card, .pub-item {
+      padding: 16px 20px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface); margin-bottom: 14px;
+    }
+    .row-between { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+    .date { font-size: 0.87rem; font-weight: 600; color: var(--accent); }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-box { padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+    .skill-box h3 { font-size: 1.03rem; margin-bottom: 8px; color: var(--accent); }
+    .skill-box p { font-size: 0.89rem; color: var(--muted); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    ul.clean-list { padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
+    ul.clean-list li { margin-bottom: 8px; }
+    ul.clean-list li:last-child { margin-bottom: 0; }
+    ul.clean-list strong { color: var(--text); }
+
+    /* Lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(2, 6, 23, 0.88); padding: 28px;
+      align-items: center; justify-content: center; flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw; max-height: 82vh; border-radius: 8px;
+      background: #ffffff; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .lightbox-cap { color: #e2e8f0; margin-top: 12px; font-size: 0.92rem; text-align: center; max-width: 780px; }
+    .lightbox-close {
+      position: fixed; top: 18px; right: 24px; background: rgba(255,255,255,0.15);
+      color: #fff; border: none; border-radius: 6px; padding: 6px 13px; font-size: 1rem; cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 24px; text-align: center;
+      color: var(--muted); font-size: 0.87rem; background: var(--surface);
+    }
+    @media (max-width: 780px) {
+      .hero, .card, .skills-grid, .two-col { grid-template-columns: 1fr; }
+      .hero { text-align: center; }
+      .photo { margin: 0 auto; order: -1; width: 165px; height: 165px; }
+      .btn-row { justify-content: center; }
+      .highlights { grid-template-columns: repeat(2, 1fr); }
+      .news-item { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#top" class="brand">Hridoy Sen Munna</a>
+    <div class="nav-right">
+      <nav>
+        <a href="#news">News</a>
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Manuscripts</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">Dark Mode</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <h1>Hridoy Sen Munna</h1>
+      <div class="role">Graduate Engineer Trainee, GE HealthCare | Former Research Assistant, BUET</div>
+      <p class="bio">
+        I am a Biomedical Engineering graduate from BUET and prospective Ph.D. researcher focused on designing functional polymeric biomaterials, nanocomposites, and controlled drug delivery systems for dynamic physiological environments. My background bridges wet-lab polymer synthesis, mechanical and ex vivo tissue testing, clinical medical systems, and atomistic molecular dynamics simulations.
+      </p>
+      <div class="btn-row">
+        <a href="CV_Hridoy_Sen_Munna.pdf" class="btn btn-primary" target="_blank">Download CV (PDF)</a>
+        <a href="mailto:sen.hrridoy@gmail.com" class="btn">Email</a>
+        <a href="https://linkedin.com/in/YOUR-LINKEDIN" class="btn" target="_blank">LinkedIn</a>
+        <a href="https://github.com/YOUR-GITHUB" class="btn" target="_blank">GitHub</a>
+      </div>
+    </div>
+    <img src="images/profile.jpg" alt="Hridoy Sen Munna" class="photo" />
+  </section>
+
+  <!-- Metrics Strip -->
+  <div class="highlights">
+    <div class="hl-item"><strong>B.Sc. BME, BUET</strong><span>GPA: 3.49 (3.78 Senior Yr)</span></div>
+    <div class="hl-item"><strong>GRE: 323</strong><span>Quant: 170/170 | Verbal: 153</span></div>
+    <div class="hl-item"><strong>Industry Role</strong><span>GE HealthCare (Sep 2026+)</span></div>
+    <div class="hl-item"><strong>Research Output</strong><span>2 Manuscripts in Prep | 1 IRB Pilot</span></div>
+  </div>
+
+  <!-- News & Updates -->
+  <section id="news">
+    <h2>News &amp; Updates</h2>
+    <div class="news-box">
+      <div class="news-item">
+        <span class="news-date">Sep 2026</span>
+        <div class="news-text">Joined <strong>GE HealthCare</strong> (Dhaka, Bangladesh) as a <strong>Graduate Engineer Trainee</strong> supporting clinical medical systems across hospital sites.</div>
+      </div>
+      <div class="news-item">
+        <span class="news-date">Aug 2026</span>
+        <div class="news-text">Achieved <strong>GRE 323</strong> with a perfect <strong>170/170 Quantitative</strong> score (Verbal: 153) and concluded my Research Assistantship at BUET.</div>
+      </div>
+      <div class="news-item">
+        <span class="news-date">Apr 2025</span>
+        <div class="news-text">Joined the <strong>Biodesign Research Group (BUET)</strong> as a Research Assistant collaborating on metal-oxide polymer nanocomposites.</div>
+      </div>
+      <div class="news-item">
+        <span class="news-date">Mar 2025</span>
+        <div class="news-text">Graduated with a <strong>B.Sc. in Biomedical Engineering</strong> from BUET (<strong>3.78</strong> senior-year GPA) and initiated an <strong>18-patient IRB clinical pilot study</strong> at Dhaka Dental College &amp; Hospital.</div>
+      </div>
+      <div class="news-item">
+        <span class="news-date">Dec 2024</span>
+        <div class="news-text">Awarded <strong>1st Runner Up</strong> at the American Chemical Society (ACS) Student Chapter <em>Chemovate Poster Challenge</em>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Experience -->
+  <section id="research">
+    <h2>Research Experience</h2>
+    <div class="project-grid">
+
+      <article class="card">
+        <div class="card-img" data-caption="PVA-CuO Nanocomposite Films: Surface SEM across 0-1 wt%, stress-strain curves reaching 92 MPa (+206%), and 6-hour bacterial killing kinetics.">
+          <img src="images/pva_cuo.png" alt="PVA-CuO Nanocomposite Films" />
+          <span class="zoom-hint">Click to zoom</span>
+        </div>
+        <div>
+          <div class="card-label">Research Assistantship | Apr 2025 - Aug 2026 | Biodesign Group, BUET</div>
+          <h3>Polymer-Metal Oxide Nanocomposite Films: Synthesis, Mechanics &amp; Bioactivity</h3>
+          <p>
+            Synthesized PVA-metal oxide (CuO, TiO<sub>2</sub>, ZnO, MnO) nanocomposite films using hydrothermal, precipitation, and sol-gel chemical routes to systematically study filler-matrix interfacial interactions. Evaluated structure-property relationships via universal tensile testing, finding that restricting CuO loading to an ultra-low threshold (&le; 1 wt%) yielded a 206% increase in tensile strength (92 MPa) alongside over 80% contact-active bacterial killing within 6 hours.
+          </p>
+          <div class="tags">
+            <span class="tag">92 MPa (+206% UTS)</span>
+            <span class="tag">Hydrothermal / Sol-Gel / Precip.</span>
+            <span class="tag">Intact-Film SEM</span>
+            <span class="tag">Antibacterial Assays</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img" data-caption="PEG-Modified HPMC-Pluronic DCB Coating Films: 2²-factorial design, SEM morphology, disintegration kinetics, and 5 N ex vivo bovine coronary artery transfer.">
+          <img src="images/dcb.png" alt="PEG-Modified HPMC-Pluronic DCB Coating Films" />
+          <span class="zoom-hint">Click to zoom</span>
+        </div>
+        <div>
+          <div class="card-label">Undergraduate Thesis | Aug 2023 - Mar 2025 | Biodesign Group, BUET</div>
+          <h3>PEG-Modified HPMC-Pluronic Coatings for Drug-Coated Balloon Therapy</h3>
+          <p>
+            Formulated PEG-modified Pluronic F127-hydroxypropyl methylcellulose (HPMC) composite coatings and built our wet-lab workflow from scratch. Designed a 2&sup2;-factorial experiment (two-way ANOVA) that cut disintegration time by 34 to 42% while maintaining &lt;0.2% hemolysis. Evaluated deployment under 5 N compressive contact on ex vivo bovine coronary arteries, achieving a statistically significant 54% improvement in acute drug transfer efficiency (5.48%).
+          </p>
+          <div class="tags">
+            <span class="tag">2&sup2;-Factorial DoE</span>
+            <span class="tag">Ex Vivo Bovine Artery</span>
+            <span class="tag">ATR-FTIR &amp; SEM</span>
+            <span class="tag">Hemolysis (&lt;0.2%)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img" data-caption="Enhanced-Sampling Molecular Dynamics (NAMD 20-window Umbrella Sampling & WHAM PMF) and ongoing Python/RDKit physics-informed GNN binding affinity workflow.">
+          <img src="images/md_ml.png" alt="NAMD Umbrella Sampling PMF and GNN Workflow" />
+          <span class="zoom-hint">Click to zoom</span>
+        </div>
+        <div>
+          <div class="card-label">Academic Computational Project | Atomistic MD &amp; Machine Learning</div>
+          <h3>Binding Free Energy of L-Fucose to Tyrosine via Umbrella Sampling MD</h3>
+          <p>
+            Designed and executed enhanced-sampling molecular dynamics simulations using NAMD and the Colvars module (CHARMM36 in explicit TIP3P water) to study non-covalent CH-&pi; stacking in carbohydrate-binding proteins. Computed the Potential of Mean Force (PMF) across a 20-window distance reaction coordinate and estimated binding free energies via WHAM, alongside Python/RDKit Graph Neural Network workflows.
+          </p>
+          <div class="tags">
+            <span class="tag">NAMD &amp; Colvars</span>
+            <span class="tag">Umbrella Sampling / WHAM</span>
+            <span class="tag">Python &amp; RDKit</span>
+            <span class="tag">Graph Neural Networks</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img" data-caption="Patient-specific 3D-printed surgical guides segmented from CBCT scans in Materialise Mimics and designed in SolidWorks (18-patient IRB clinical pilot study).">
+          <img src="images/capstone.png" alt="Patient-Specific 3D-Printed Surgical Guide" />
+          <span class="zoom-hint">Click to zoom</span>
+        </div>
+        <div>
+          <div class="card-label">Undergraduate Capstone | Aug 2022 - Aug 2023 | BUET &amp; Dhaka Dental College</div>
+          <h3>Patient-Specific 3D-Printed Surgical Guides for Guided Bone Regeneration</h3>
+          <p>
+            Segmented patient CBCT imaging data in Materialise Mimics and engineered patient-specific 3D-printed surgical guides in SolidWorks for onlay guided bone regeneration (GBR) surgery during dental implant placement. Authored regulatory documentation, secured formal Institutional Review Board (IRB) ethical approval, and initiated an ongoing 18-patient clinical pilot study at Dhaka Dental College and Hospital.
+          </p>
+          <div class="tags">
+            <span class="tag">18-Patient IRB Pilot Study</span>
+            <span class="tag">Materialise Mimics &amp; SolidWorks</span>
+            <span class="tag">3D Printing</span>
+            <span class="tag">3 National Runner-Up Awards</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Industry & Teaching Experience -->
+  <section id="experience">
+    <h2>Industry &amp; Teaching Experience</h2>
+
+    <div class="edu-card">
+      <div class="row-between">
+        <strong>GE HealthCare — Graduate Engineer Trainee</strong>
+        <span class="date">September 2026 - Present</span>
+      </div>
+      <div class="muted" style="margin-bottom: 8px;">Dhaka, Bangladesh</div>
+      <ul class="clean-list">
+        <li>Support installation, calibration, preventive maintenance, and hardware-software troubleshooting of clinical medical systems across hospital sites.</li>
+        <li>Prepare structured technical service reports, quality assurance logs, and safety compliance documentation in accordance with international medical device standards.</li>
+      </ul>
+    </div>
+
+    <div class="edu-card">
+      <div class="row-between">
+        <strong>High School STEM Tutor &amp; Academic Mentor</strong>
+        <span class="date">2020 - 2025</span>
+      </div>
+      <div class="muted" style="margin-bottom: 8px;">Independent Instructor (Physics, Chemistry, Biology &amp; Mathematics) | Dhaka, Bangladesh</div>
+      <ul class="clean-list">
+        <li>Taught and mentored high school students in foundational sciences and mathematics over five years, breaking down complex analytical concepts into clear problem-solving frameworks.</li>
+        <li>Engaged students in scientific inquiry and exam preparation, building structured instructional and communication skills transferable to graduate teaching assistantships.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Manuscripts -->
+  <section id="publications">
+    <h2>Manuscripts in Preparation</h2>
+    <div class="pub-item">
+      <strong>[1]</strong> <strong>Munna, H. S.</strong>, Subah, Z., &amp; Ferdous, J. <em>Development and characterization of PEG-modified HPMC-Pluronic composite films for enhanced drug transfer in drug-coated balloon.</em> (Manuscript in preparation).
+    </div>
+    <div class="pub-item">
+      <strong>[2]</strong> Billah, M. M., <strong>Munna, H. S.</strong>, &amp; Ferdous, J. <em>Polymer-metal oxide (PVA-CuO) nanocomposite films: Structure-property relationships and in-vitro antimicrobial efficacy.</em> (Manuscript in preparation).
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu-card">
+      <div class="row-between">
+        <strong>Bangladesh University of Engineering and Technology (BUET)</strong>
+        <span class="date">2020 - March 2025</span>
+      </div>
+      <div class="muted">
+        Bachelor of Science in Biomedical Engineering | Dhaka, Bangladesh<br>
+        Cumulative GPA: <strong>3.49 / 4.00</strong> (Senior Year: <strong>3.78 / 4.00</strong>)
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Technical Skills &amp; Certifications</h2>
+    <div class="skills-grid">
+      <div class="skill-box">
+        <h3>Wet Lab &amp; Characterization</h3>
+        <p>Biomaterial Development, Nanoparticle Synthesis (Hydrothermal, Sol-Gel, Precipitation), ATR-FTIR, SEM, UV-Vis, Tensile Testing, Hemolysis Assay, Antibacterial Assays, Bacterial Culture, Animal Handling.</p>
+      </div>
+      <div class="skill-box">
+        <h3>Computational &amp; Software</h3>
+        <p>Molecular Docking (AutoDock Vina), Molecular Dynamics (NAMD, Colvars, Umbrella Sampling, WHAM), Deep Learning (Graph Neural Networks), RDKit, COMSOL Multiphysics, SolidWorks, Materialise Mimics, ChemDraw.</p>
+      </div>
+      <div class="skill-box">
+        <h3>Programming &amp; Statistics</h3>
+        <p>Python, MATLAB, LaTeX, Statistical Analysis (2&sup2;-Factorial DoE, Two-Way ANOVA), Minitab, OriginLab.<br><br><strong>Certification:</strong> Computer-Aided Drug Design | Computational Biology (ABCD Lab ID: 73716122403).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honors & Leadership -->
+  <section id="awards">
+    <h2>Honors &amp; Leadership</h2>
+    <div class="two-col">
+      <div>
+        <h3 style="margin-bottom: 10px; font-size: 1.08rem;">Presentations &amp; Awards</h3>
+        <ul class="clean-list">
+          <li><strong>1st Runner Up</strong>, Chemovate: The Poster Challenge, American Chemical Society Student Chapter (Dec 2024)</li>
+          <li><strong>1st Runner Up</strong>, Biohealth Solutions Inter-University Poster Competition (Feb 2024)</li>
+          <li><strong>1st Runner Up</strong>, Med-Design Challenge Inter-University Healthcare Design Competition (Feb 2024)</li>
+          <li><strong>Exemplary Leadership Award (2023)</strong> &amp; <strong>Best Volunteer Award (2024)</strong></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom: 10px; font-size: 1.08rem;">Leadership &amp; Service</h3>
+        <ul class="clean-list">
+          <li><strong>President</strong>, BMES BUET Student Chapter (Sep 2024 - May 2025): Organized the HVAC Workshop and AsiaBerlin Summit.</li>
+          <li><strong>Joint Secretary</strong>, Bangladesh Biology Olympiad Dhaka South (Jul 2024 - May 2025): Co-led regional competitions (2021-2025).</li>
+          <li><strong>Volunteer</strong>, BADHAN BUET Zone (Feb 2020 - Mar 2025): Coordinated voluntary blood donor logistics.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="margin-bottom: 0;">
+    <h2>Contact</h2>
+    <p class="muted" style="margin-bottom: 10px;">
+      I am applying for funded Ph.D. positions in Biomedical Engineering, Chemical Engineering, and Materials Science &amp; Engineering. Feel free to reach out via email or LinkedIn.
+    </p>
+    <p>
+      <strong>Email:</strong> <a href="mailto:sen.hrridoy@gmail.com">sen.hrridoy@gmail.com</a> &nbsp;|&nbsp;
+      <strong>Phone:</strong> +880 1600977764 &nbsp;|&nbsp;
+      <strong>Location:</strong> Dhaka, Bangladesh
+    </p>
+  </section>
+</main>
+
+<!-- Lightbox Overlay -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times; Close</button>
+  <img id="lightboxImg" src="" alt="" />
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+
+<footer>
+  &copy; 2026 Hridoy Sen Munna. Built for academic research portfolio showcase.
+</footer>
+
+<script>
+  const toggleBtn = document.getElementById('themeToggle');
+  if (localStorage.getItem('theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    toggleBtn.textContent = 'Light Mode';
+  }
+  toggleBtn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    toggleBtn.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+  });
+
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCap');
+  document.querySelectorAll('.card-img').forEach(box => {
+    box.addEventListener('click', () => {
+      const img = box.querySelector('img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = box.getAttribute('data-caption') || img.alt;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    });
+  });
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+  }
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+
+</body>
+</html>
